@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub — Clothing Store (Cash on Delivery)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e2e2e2;
+      --accent: #111111;
+      --accent-text: #ffffff;
+      --badge: #22c55e;
+      --danger: #dc2626;
+    }
+
+    body.dark {
+      --bg: #0f0f0f;
+      --surface: #1c1c1c;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: #2e2e2e;
+      --accent: #ffffff;
+      --accent-text: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      min-width: 180px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .cart-count {
+      background-color: var(--badge);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* Banner */
+    .cod-banner {
+      background-color: var(--surface);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Category Pills */
+    .categories {
+      display: flex;
+      gap: 10px;
+      padding: 16px 20px 8px;
+      overflow-x: auto;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Product Grid */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: #ddd;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cod-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .size-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-add {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .btn-buy {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent) !important;
+    }
+
+    /* Cart / Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .cart-item button {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--danger);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      font-size: 17px;
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .cod-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .submit-order {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--badge);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-success {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .order-success h3 {
+      color: var(--badge);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 10px 14px;
+      }
+      .search-wrap {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .card-body {
+        padding: 10px;
+      }
+      .card-title {
+        font-size: 14px;
+      }
+      .card-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">StyleHub <span>COD Store</span></div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search shirts, dresses, hoodies...">
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="themeToggle" title="Toggle Dark/Light Mode">Dark Mode</button>
+      <button class="btn btn-primary" id="openCartBtn">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cod-banner">
+    Cash on Delivery Available Islandwide — Order Easily With Hot line 077 39 19 369
+  </div>
+
+  <div class="categories" id="categoryBar">
+    <button class="pill active" data-cat="All">All</button>
+    <button class="pill" data-cat="Men">Men</button>
+    <button class="pill" data-cat="Women">Women</button>
+    <button class="pill" data-cat="Kids">Kids</button>
+    <button class="pill" data-cat="Accessories">Accessories</button>
+  </div>
+
+  <main>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    &copy; 2026 StyleHub Clothing Store. Pay Cash on Delivery.
+  </footer>
+
+  <!-- Cart & COD Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Your Order (Cash on Delivery)</h2>
+        <button class="close-btn" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div id="checkoutView">
+        <div id="cartItems"></div>
+
+        <div id="cartSummary" style="display:none;">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotalText">Rs. 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee (COD)</span>
+            <span id="deliveryText">Rs. 400</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total to Pay on Delivery</span>
+            <span id="totalText">Rs. 0</span>
+          </div>
+
+          <form id="codForm">
+            <div class="form-group">
+              <label for="customerMobile">Show Room Mobile Number *</label>
+              
+            </div>
+            <div class="form-group">
+              
+            </div>
+            <div class="form-group">
+              <label for="customerAddress">Detail Address-
+No 18, Haramanis Road Attidiya Dehiwala</label>
+              
+            </div>
+            <div class="cod-box">
+             Contact The Seller using Contact Number +94 77-39-19-369
+            </div>
+            <button type="submit" class="submit-order">Place COD Order</button>
+          </form>
+        </div>
+
+        <div id="emptyCartMsg" style="text-align:center; padding: 24px 0; color: var(--muted);">
+          Your cart is empty. Add some clothes to place a COD order.
+        </div>
+      </div>
+
+      <div id="successView" class="order-success" style="display:none;">
+        <h3>Order Confirmed!</h3>
+        <p id="successDetails"></p>
+        <p style="margin-top:10px; font-size:13px; color: var(--muted);">
+          We will call or message your mobile number to confirm delivery.
+        </p>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="resetAfterOrder()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // EDIT YOUR STORE SETTINGS & PRODUCTS HERE
+    // ==========================================================
+    const STORE_CONFIG = {
+      currency: "Rs. ",
+      deliveryFee: 400,
+      freeDeliveryAbove: 10000
+    };
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Classic Cotton T-Shirt",
+        category: "Men",
+        price: 2200,
+        sizes: ["S", "M", "L", "XL"],
+        image: "blue.jpeg"
+      },
+      {
+        id: 2,
+        title: "Slim Fit Denim Jeans",
+        category: "Men",
+        price: 4900,
+        sizes: ["30", "32", "34", "36"],
+        image: "blue.jpeg"
+      },
+      {
+        id: 3,
+        title: "Floral Summer Dress",
+        category: "Women",
+        price: 3800,
+        sizes: ["S", "M", "L"],
+        image: "blue.jpeg"
+      },
+      {
+        id: 4,
+        title: "Oversized Hoodie",
+        category: "Men",
+        price: 4500,
+        sizes: ["M", "L", "XL"],
+        image: "blue.jpeg"
+      },
+      {
+        id: 5,
+        title: "Linen Casual Blouse",
+        category: "Women",
+        price: 2900,
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://placehold.co/400x500/d4a373/111111?text=Linen+Blouse"
+      },
+      {
+        id: 6,
+        title: "Kids Printed Tee Set",
+        category: "Kids",
+        price: 1950,
+        sizes: ["4-5Y", "6-7Y", "8-9Y"],
+        image: "https://placehold.co/400x500/4a7c59/FFFFFF?text=Kids+Tee+Set"
+      },
+      {
+        id: 7,
+        title: "Canvas Tote Bag",
+        category: "Accessories",
+        price: 1600,
+        sizes: ["One Size"],
+        image: "https://placehold.co/400x500/7f5539/FFFFFF?text=Tote+Bag"
+      },
+      {
+        id: 8,
+        title: "Baseball Cap",
+        category: "Accessories",
+        price: 1200,
+        sizes: ["Adjustable"],
+        image: "https://placehold.co/400x500/111111/FFFFFF?text=Baseball+Cap"
+      },
+{
+        id: 8,
+        title: "Baseball Cap",
+        category: "Accessories",
+        price: 1200,
+        sizes: ["Adjustable"],
+        image: "https://placehold.co/400x500/111111/FFFFFF?text=Baseball+Cap"
+      },
+{
+        id: 8,
+        title: "Baseball Cap",
+        category: "Accessories",
+        price: 1200,
+        sizes: ["Adjustable"],
+        image: "https://placehold.co/400x500/111111/FFFFFF?text=Baseball+Cap"
+      }
+    ];
+    // ==========================================================
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = [];
+
+    const productGrid = document.getElementById("productGrid");
+    const cartModal = document.getElementById("cartModal");
+    const cartCountEl = document.getElementById("cartCount");
+
+    function formatPrice(num) {
+      return STORE_CONFIG.currency + num.toLocaleString();
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = "";
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            p.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No products found.</p>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const sizeOptions = p.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.title}">
+            <span class="cod-tag">COD</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.title}</div>
+            <div class="card-meta">${p.category}</div>
+            <div class="price-row">
+              <span class="price">${formatPrice(p.price)}</span>
+              <select class="size-select" id="size-${p.id}" aria-label="Select size">
+                ${sizeOptions}
+              </select>
+            </div>
+            <div class="card-actions">
+              <button class="btn-add" onclick="addToCart(${p.id}, false)">Add to Cart</button>
+              <button class="btn-buy" onclick="addToCart(${p.id}, true)">Order COD</button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(productId, openCheckout) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const size = document.getElementById(`size-${productId}`).value;
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, title: product.title, price: product.price, size, qty: 1 });
+      }
+      updateCartUI();
+      if (openCheckout) {
+        openCart();
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = totalItems;
+
+      const cartItemsEl = document.getElementById("cartItems");
+      const cartSummaryEl = document.getElementById("cartSummary");
+      const emptyCartMsg = document.getElementById("emptyCartMsg");
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = "";
+        cartSummaryEl.style.display = "none";
+        emptyCartMsg.style.display = "block";
+        return;
+      }
+
+      emptyCartMsg.style.display = "none";
+      cartSummaryEl.style.display = "block";
+
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.title}</strong><br>
+            <span style="color:var(--muted);font-size:12px;">Size: ${item.size} &bull; Qty: ${item.qty}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span>${formatPrice(item.price * item.qty)}</span>
+            <button onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const delivery = subtotal >= STORE_CONFIG.freeDeliveryAbove ? 0 : STORE_CONFIG.deliveryFee;
+      const total = subtotal + delivery;
+
+      document.getElementById("subtotalText").textContent = formatPrice(subtotal);
+      document.getElementById("deliveryText").textContent = delivery === 0 ? "Free" : formatPrice(delivery);
+      document.getElementById("totalText").textContent = formatPrice(total);
+    }
+
+    function openCart() {
+      document.getElementById("checkoutView").style.display = "block";
+      document.getElementById("successView").style.display = "none";
+      cartModal.classList.add("open");
+    }
+
+    function closeCart() {
+      cartModal.classList.remove("open");
+    }
+
+    function resetAfterOrder() {
+      cart = [];
+      updateCartUI();
+      document.getElementById("codForm").reset();
+      closeCart();
+    }
+
+    // Event Listeners
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) closeCart();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll("#categoryBar .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryBar .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", (e) => {
+      document.body.classList.toggle("dark");
+      e.target.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+    });
+
+    document.getElementById("codForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const mobile = document.getElementById("customerMobile").value.trim();
+      const name = document.getElementById("customerName").value.trim();
+      const totalText = document.getElementById("totalText").textContent;
+      const orderId = "COD-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("checkoutView").style.display = "none";
+      document.getElementById("successView").style.display = "block";
+      document.getElementById("successDetails").innerHTML = `
+        Order ID: <strong>${orderId}</strong><br>
+        Name: ${name}<br>
+        Mobile: <strong>${mobile}</strong><br>
+        Amount to pay on delivery: <strong>${totalText}</strong>
+      `;
+    });
+
+    // Initial Render
+    renderProducts();
+  </script>
+</body>
+</html>
