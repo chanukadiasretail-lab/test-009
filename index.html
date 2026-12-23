@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iTalk — Talk • Translate • Learn</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       EXACT CSS CUSTOM-PROPERTY PALETTE (VIDHUB MONOCHROME SYSTEM)
+    ===================================================================== */
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --surface-hover: #eaeaea;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e2e2e2;
+      --accent: #111111;
+      --accent-text: #ffffff;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+    }
+
+    body.dark {
+      --bg: #0f0f0f;
+      --surface: #1c1c1c;
+      --surface-hover: #2a2a2a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: #2e2e2e;
+      --accent: #ffffff;
+      --accent-text: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+    }
+
+    /* Scrollbar matching monochrome tokens */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: var(--radius-pill);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: var(--radius-pill);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--muted);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.dark .top-header {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .header-controls {
+        width: auto;
+      }
+    }
+
+    /* Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: center;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Responsive Mobile Navigation — no horizontal scrollbar, clean segmented bar */
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 12px 12px 48px;
+      }
+
+      .top-header {
+        top: 8px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        gap: 10px;
+      }
+
+      .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .tab-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+        overflow-x: visible;
+        width: 100%;
+      }
+
+      .tab-btn {
+        padding: 9px 6px;
+        font-size: 11px;
+        gap: 4px;
+        flex-direction: column;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      .tab-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .theme-btn {
+        width: 100%;
+        text-align: center;
+        padding: 9px 14px;
+      }
+    }
+
+    .fav-badge {
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-text);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tab-btn:not(.active) .fav-badge {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background-color: var(--accent);
+    }
+
+    .btn-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      padding: 10px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    /* Cards & Surfaces */
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inner-panel {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inner-panel:focus-within {
+      border-color: var(--accent);
+    }
+
+    .inner-panel-alt {
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tab Visibility */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.24s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Translator Layout */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .lang-bar {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .swap-wrap {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="text"], input[type="url"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="url"]:focus {
+      border-color: var(--accent);
+    }
+
+    .swap-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+    }
+
+    .swap-btn:hover {
+      opacity: 0.9;
+    }
+
+    .swap-rotated {
+      transform: rotate(180deg);
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .dual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 145px;
+      resize: vertical;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    textarea::placeholder, input::placeholder {
+      color: var(--muted);
+    }
+
+    .output-box {
+      flex: 1;
+      min-height: 145px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .output-placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .panel-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .voice-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .voice-select-wrap select {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .speed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      width: 82px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Mic Recording Indicator */
+    .mic-btn.recording {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--border);
+    }
+
+    /* Quick Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .chip:hover {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Dictionary Section */
+    .dict-head {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    .dict-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .dict-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dict-form {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dict-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .dict-result {
+      max-width: 820px;
+      margin: 22px auto 0;
+    }
+
+    .dict-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .dict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .dict-word {
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: capitalize;
+      line-height: 1.1;
+    }
+
+    .meaning-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .meaning-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .def-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .def-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .def-num {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .def-example {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 3px;
+    }
+
+    /* Phrasebook & Favorites */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .section-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .fav-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fav-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pb-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .pb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .pb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .pb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pb-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .pb-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .empty-box {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background-color: var(--bg);
+    }
+
+    /* =====================================================================
+       SPONSORSHIP SECTION (FULL-WIDTH LEFT-TO-RIGHT SKYSTORE BAR)
+    ===================================================================== */
+    .sponsor-section {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .sponsor-card {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sponsor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sponsor-main-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .sponsor-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sponsor-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .sponsor-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sponsor-media {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .sponsor-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sponsor-content {
+      flex: 1 1 260px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sponsor-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background-color: var(--bg);
+      word-break: break-word;
+    }
+
+    .sponsor-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    @media (max-width: 720px) {
+      .sponsor-main-left {
+        flex-wrap: wrap;
+      }
+      .sponsor-actions-right {
+        width: 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+      }
+    }
+
+    .sponsor-href-preview {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: fadeSlide 0.2s ease forwards;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M8 10h.01" />
+            <path d="M12 10h.01" />
+            <path d="M16 10h.01" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">iTalk</h1>
+          <p class="brand-sub">Talk • Translate • Learn</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-nav" aria-label="Primary sections">
+          <button type="button" data-tab="translator" class="tab-btn active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>Translator</span>
+          </button>
+          <button type="button" data-tab="dictionary" class="tab-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Dictionary</span>
+          </button>
+          <button type="button" data-tab="phrasebook" class="tab-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span>Phrasebook</span>
+            <span id="fav-badge" class="fav-badge hidden">0</span>
+          </button>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="theme-btn">Dark Mode</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== TRANSLATOR TAB ==================== -->
+      <section id="tab-translator" class="tab-panel active">
+        <div class="surface-card">
+          <div class="lang-bar">
+            <div>
+              <label for="source-lang" class="field-label">From</label>
+              <select id="source-lang"></select>
+            </div>
+
+            <div class="swap-wrap">
+              <button type="button" id="swap-btn" class="swap-btn" title="Swap languages" aria-label="Swap languages">
+                <svg id="swap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              </button>
+            </div>
+
+            <div>
+              <label for="target-lang" class="field-label">To</label>
+              <select id="target-lang"></select>
+            </div>
+          </div>
+
+          <div class="dual-grid">
+            <!-- Input Panel -->
+            <div class="inner-panel">
+              <div class="panel-head">
+                <span class="field-label" style="margin:0;">Source Text</span>
+                <span id="char-count" class="status-chip">0 / 1000</span>
+              </div>
+              <textarea id="source-text" maxlength="1000" placeholder="Type something to translate, or tap Mic to speak..."></textarea>
+
+              <div class="panel-footer">
+                <div class="action-group">
+                  <button type="button" id="mic-btn" class="btn mic-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    <span id="mic-label">Mic</span>
+                  </button>
+
+                  <button type="button" id="speak-source-btn" class="btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Speak</span>
+                  </button>
+
+                  <button type="button" id="clear-btn" class="btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                <button type="button" id="translate-btn" class="btn btn-primary">
+                  <span>Translate</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="inner-panel-alt">
+              <div class="panel-head">
+                <span class="field-label" style="margin:0;">Translation</span>
+                <span id="translation-status" class="status-chip">Ready</span>
+              </div>
+
+              <div id="output-text" class="output-box">
+                <span class="output-placeholder">Your translation will appear here...</span>
+              </div>
+
+              <div class="voice-bar">
+                <div class="voice-select-wrap">
+                  <label for="voice-select" class="field-label" style="margin:0;">Voice</label>
+                  <select id="voice-select"></select>
+                </div>
+                <div class="speed-wrap">
+                  <label for="speed-range" class="field-label" style="margin:0;">Speed</label>
+                  <input id="speed-range" type="range" min="0.5" max="1.5" step="0.1" value="1" />
+                  <span id="speed-val" class="status-chip">1.0x</span>
+                </div>
+              </div>
+
+              <div class="panel-footer" style="border-top:none; margin-top:10px; padding-top:0;">
+                <div class="action-group">
+                  <button type="button" id="listen-btn" class="btn btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span>Speak</span>
+                  </button>
+
+                  <button type="button" id="copy-btn" class="btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy</span>
+                  </button>
+
+                  <button type="button" id="save-fav-btn" class="btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    <span>Save</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips-row">
+            <span class="field-label" style="margin:0 4px 0 0;">Try:</span>
+            <button type="button" data-quick="Hello, how are you?" class="chip quick-chip">Hello, how are you?</button>
+            <button type="button" data-quick="Thank you very much" class="chip quick-chip">Thank you very much</button>
+            <button type="button" data-quick="Where is the nearest station?" class="chip quick-chip">Where is the nearest station?</button>
+            <button type="button" data-quick="Good morning" class="chip quick-chip">Good morning</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DICTIONARY TAB ==================== -->
+      <section id="tab-dictionary" class="tab-panel">
+        <div class="surface-card">
+          <div class="dict-head">
+            <h2>Smart English Dictionary</h2>
+            <p>Look up definitions, listen to pronunciations, and explore clickable synonyms.</p>
+          </div>
+
+          <form id="dict-form" class="dict-form">
+            <input id="dict-input" type="text" placeholder="Search a word (e.g., monochrome, serene, journey)..." />
+            <button type="submit" class="btn btn-primary" style="padding:13px 22px;">Look Up</button>
+          </form>
+
+          <div class="chips-row" style="justify-content:center; margin-top:0;">
+            <span class="field-label" style="margin:0 4px 0 0;">Popular:</span>
+            <button type="button" data-word="monochrome" class="chip">monochrome</button>
+            <button type="button" data-word="serene" class="chip">serene</button>
+            <button type="button" data-word="journey" class="chip">journey</button>
+            <button type="button" data-word="harmony" class="chip">harmony</button>
+            <button type="button" data-word="eloquent" class="chip">eloquent</button>
+          </div>
+
+          <div id="dict-result" class="dict-result"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PHRASEBOOK & FAVORITES TAB ==================== -->
+      <section id="tab-phrasebook" class="tab-panel">
+        <div class="section-stack">
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h2>Saved Favorites</h2>
+                <p>Stored persistently in your browser's local storage.</p>
+              </div>
+              <button type="button" id="clear-favs-btn" class="btn hidden">Clear All</button>
+            </div>
+            <div id="favorites-grid" class="fav-grid"></div>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h2>Everyday Phrasebook</h2>
+                <p>Organized by Greetings, Travel, Dining, and Essentials. Tap Listen or send straight to the Translator.</p>
+              </div>
+            </div>
+            <div id="phrasebook-container" class="pb-categories"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         SPONSORSHIP SECTION: Edit name, image src, description, and href link directly here
+    ===================================================================== -->
+    <section class="sponsor-section" aria-label="Sponsorship">
+      <div class="sponsor-card">
+        <div class="sponsor-bar">
+          <div class="sponsor-main-left">
+            <div class="sponsor-brand-row">
+              <!-- Edit badge label and sponsor brand name below -->
+              <span class="sponsor-tag">Sponsored</span>
+              <h2 class="sponsor-name">SKYSTORE</h2>
+            </div>
+
+            <!-- Edit sponsor thumbnail image URL inside src="" below (leave empty to show SVG fallback) -->
+            <div class="sponsor-media" title="SKYSTORE sponsor image">
+              <img
+                src=""
+                alt="SKYSTORE logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                onload="if (this.getAttribute('src')) { this.style.display='block'; this.nextElementSibling.style.display='none'; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }"
+              />
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                <path d="m12 12 2 2 4-4"/>
+              </svg>
+            </div>
+
+            <!-- Edit sponsor description text below -->
+            <div class="sponsor-content">
+              <p class="sponsor-desc">
+                Discover curated digital goods, cloud tools, and everyday essentials at SKYSTORE.
+              </p>
+            </div>
+          </div>
+
+          <!-- Edit destination href URL and button label below -->
+          <div class="sponsor-actions-right">
+            <span class="sponsor-href-preview"></span>
+            <a href="index2.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-pill">
+              <span>Visit SKYSTORE</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= END SPONSORSHIP SECTION ================= -->
+
+    <footer class="app-footer">
+      <p><strong>iTalk</strong> · Talk • Translate • Learn · Built with Web Speech API, MyMemory &amp; Free Dictionary API with offline fallbacks.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION & OFFLINE FALLBACK DATA
+    ===================================================================== */
+    const LANGUAGES = [
+      { code: 'en', speech: 'en-US', name: 'English', flag: '🇬🇧' },
+      { code: 'si', speech: 'si-LK', name: 'Sinhala', flag: '🇱🇰' },
+      { code: 'ta', speech: 'ta-IN', name: 'Tamil', flag: '🇮🇳' },
+      { code: 'es', speech: 'es-ES', name: 'Spanish', flag: '🇪🇸' },
+      { code: 'fr', speech: 'fr-FR', name: 'French', flag: '🇫🇷' },
+      { code: 'de', speech: 'de-DE', name: 'German', flag: '🇩🇪' },
+      { code: 'ja', speech: 'ja-JP', name: 'Japanese', flag: '🇯🇵' },
+      { code: 'ko', speech: 'ko-KR', name: 'Korean', flag: '🇰🇷' },
+      { code: 'zh-CN', speech: 'zh-CN', name: 'Chinese (Simplified)', flag: '🇨🇳' },
+      { code: 'ar', speech: 'ar-SA', name: 'Arabic', flag: '🇸🇦' },
+      { code: 'hi', speech: 'hi-IN', name: 'Hindi', flag: '🇮🇳' },
+      { code: 'pt', speech: 'pt-PT', name: 'Portuguese', flag: '🇵🇹' },
+    ];
+
+    const OFFLINE_TRANSLATIONS = {
+      'hello, how are you?': {
+        si: 'හෙලෝ, ඔබට කොහොමද?', ta: 'வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்?', es: '¡Hola! ¿Cómo estás?',
+        fr: 'Bonjour, comment allez-vous ?', de: 'Hallo, wie geht es dir?', hi: 'नमस्ते, आप कैसे हैं?',
+        ja: 'こんにちは、お元気ですか？', ko: '안녕하세요, 어떻게 지내세요?', 'zh-CN': '你好，你好吗？',
+        ar: 'مرحباً، كيف حالك؟', pt: 'Olá, como está?',
+      },
+      'good morning': {
+        si: 'සුභ උදෑසනක්', ta: 'காலை வணக்கம்', es: 'Buenos días', fr: 'Bonjour', de: 'Guten Morgen',
+        hi: 'सुप्रभात', ja: 'おはようございます', ko: '좋은 아침이에요', 'zh-CN': '早上好',
+        ar: 'صباح الخير', pt: 'Bom dia',
+      },
+      'thank you very much': {
+        si: 'ඔබට බොහොම ස්තූතියි', ta: 'மிக்க நன்றி', es: 'Muchas gracias', fr: 'Merci beaucoup',
+        de: 'Vielen Dank', hi: 'बहुत-बहुत धन्यवाद', ja: 'どうもありがとうございます', ko: '정말 감사합니다',
+        'zh-CN': '非常感谢', ar: 'شكراً جزيلاً', pt: 'Muito obrigado',
+      },
+      'where is the nearest station?': {
+        si: 'ළඟම දුම්රිය ස්ථානය කොහේද?', ta: 'அருகிலுள்ள ரயில் நிலையம் எங்கே?', es: '¿Dónde está la estación más cercana?',
+        fr: 'Où est la gare la plus proche ?', de: 'Wo ist der nächste Bahnhof?', hi: 'सबसे नजदीकी स्टेशन कहाँ है?',
+        ja: '一番近い駅はどこですか？', ko: '가장 가까운 역이 어디인가요?', 'zh-CN': '最近的车站在哪里？',
+        ar: 'أين أقرب محطة؟', pt: 'Onde fica a estação mais próxima?',
+      },
+      'hello': {
+        si: 'හෙලෝ', ta: 'வணக்கம்', es: 'Hola', fr: 'Bonjour', de: 'Hallo', hi: 'नमस्ते',
+        ja: 'こんにちは', ko: '안녕하세요', 'zh-CN': '你好', ar: 'مرحباً', pt: 'Olá',
+      },
+      'goodbye': {
+        si: 'ගිහින් එන්නම්', ta: 'போய் வருகிறேன்', es: 'Adiós', fr: 'Au revoir', de: 'Auf Wiedersehen',
+        hi: 'अलविदा', ja: 'さようなら', ko: '안녕히 가세요', 'zh-CN': '再见', ar: 'مع السلامة', pt: 'Adeus',
+      },
+      'please': {
+        si: 'කරුණාකර', ta: 'தயவுசெய்து', es: 'Por favor', fr: 'S’il vous plaît', de: 'Bitte',
+        hi: 'कृपया', ja: 'お願いします', ko: '부탁합니다', 'zh-CN': '请', ar: 'من فضلك', pt: 'Por favor',
+      },
+      'could i have the menu, please?': {
+        si: 'කරුණාකර මට මෙනුව දෙන්න පුළුවන්ද?', ta: 'தயவுசெய்து மெனு தர முடியுமா?', es: '¿Me podría traer el menú, por favor?',
+        fr: 'Puis-je avoir le menu, s’il vous plaît ?', de: 'Kann ich bitte die Speisekarte haben?', hi: 'क्या मुझे मेनू मिल सकता है?',
+        ja: 'メニューをいただけますか？', ko: '메뉴판 좀 주시겠어요?', 'zh-CN': '请给我菜单好吗？',
+        ar: 'هل يمكنني الحصول على القائمة من فضلك؟', pt: 'Pode trazer o menu, por favor?',
+      },
+      'how much does this cost?': {
+        si: 'මෙහි මිල කීයද?', ta: 'இதன் விலை என்ன?', es: '¿Cuánto cuesta esto?',
+        fr: 'Combien cela coûte-t-il ?', de: 'Wie viel kostet das?', hi: 'इसकी कीमत कितनी है?',
+        ja: 'これはいくらですか？', ko: '이것은 얼마인가요?', 'zh-CN': '这个多少钱？',
+        ar: 'كم سعر هذا؟', pt: 'Quanto custa isto?',
+      },
+    };
+
+    const OFFLINE_DICTIONARY = {
+      monochrome: {
+        word: 'monochrome',
+        phonetic: '/ˈmɒn.ə.kroʊm/',
+        meanings: [
+          {
+            partOfSpeech: 'adjective',
+            definitions: [
+              { definition: 'Using only shades of one color, especially black, white, and gray.', example: 'The interface uses a crisp monochrome palette for high legibility.' },
+            ],
+            synonyms: ['black-and-white', 'achromatic', 'grayscale', 'minimal'],
+          },
+        ],
+      },
+      serene: {
+        word: 'serene',
+        phonetic: '/səˈriːn/',
+        meanings: [
+          {
+            partOfSpeech: 'adjective',
+            definitions: [
+              { definition: 'Calm, peaceful, and untroubled.', example: 'The morning sea looked serene under the soft light.' },
+            ],
+            synonyms: ['calm', 'peaceful', 'tranquil', 'quiet', 'composed'],
+          },
+        ],
+      },
+      journey: {
+        word: 'journey',
+        phonetic: '/ˈdʒɜːr.ni/',
+        meanings: [
+          {
+            partOfSpeech: 'noun',
+            definitions: [
+              { definition: 'An act of traveling from one place to another.', example: 'Every learning journey begins with a single word.' },
+            ],
+            synonyms: ['trip', 'voyage', 'expedition', 'adventure'],
+          },
+        ],
+      },
+      harmony: {
+        word: 'harmony',
+        phonetic: '/ˈhɑːr.mə.ni/',
+        meanings: [
+          {
+            partOfSpeech: 'noun',
+            definitions: [
+              { definition: 'A pleasing arrangement of parts working smoothly together.', example: 'Spacing, contrast, and typography work in harmony.' },
+            ],
+            synonyms: ['balance', 'unity', 'peace', 'accord'],
+          },
+        ],
+      },
+      eloquent: {
+        word: 'eloquent',
+        phonetic: '/ˈɛl.ə.kwənt/',
+        meanings: [
+          {
+            partOfSpeech: 'adjective',
+            definitions: [
+              { definition: 'Fluent, expressive, and persuasive in speaking or writing.', example: 'Her eloquent explanation made the grammar rule effortless.' },
+            ],
+            synonyms: ['articulate', 'expressive', 'fluent', 'persuasive'],
+          },
+        ],
+      },
+    };
+
+    const PHRASEBOOK_CATEGORIES = [
+      {
+        name: 'Greetings',
+        phrases: [
+          { text: 'Hello, how are you?', note: 'Warm everyday greeting' },
+          { text: 'Good morning', note: 'Start the day politely' },
+          { text: 'Goodbye', note: 'Friendly farewell' },
+        ],
+      },
+      {
+        name: 'Travel',
+        phrases: [
+          { text: 'Where is the nearest station?', note: 'Ask for transit directions' },
+          { text: 'How much does this cost?', note: 'Useful at markets and tickets' },
+        ],
+      },
+      {
+        name: 'Dining',
+        phrases: [
+          { text: 'Could I have the menu, please?', note: 'Order politely at restaurants' },
+          { text: 'Thank you very much', note: 'Appreciate great service' },
+        ],
+      },
+      {
+        name: 'Essentials',
+        phrases: [
+          { text: 'Please', note: 'Make any request courteous' },
+          { text: 'Hello', note: 'Simple universal opener' },
+        ],
+      },
+    ];
+
+    /* =====================================================================
+       2. STATE & HELPERS
+    ===================================================================== */
+    const STORAGE_KEY = 'italk_favorites_vidhub_v1';
+    const THEME_KEY = 'italk_theme_vidhub_v1';
+
+    let favorites = [];
+    let currentTranslation = '';
+    let recognition = null;
+    let isListening = false;
+    let swapAngle = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[m]));
+    }
+
+    function showToast(message) {
+      const container = $('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function getLangMeta(code) {
+      return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
+    }
+
+    function copyTextToClipboard(text, msg = 'Copied to clipboard!') {
+      if (!text) {
+        showToast('Nothing to copy yet.');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (err) {
+        showToast('Unable to copy text.');
+      }
+      ta.remove();
+    }
+
+    /* =====================================================================
+       3. THEME TOGGLE (body.dark)
+    ===================================================================== */
+    function initTheme() {
+      const btn = $('theme-toggle');
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark') {
+        document.body.classList.add('dark');
+        btn.textContent = 'Light Mode';
+      }
+      btn.addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      });
+    }
+
+    /* =====================================================================
+       4. TABS
+    ===================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      });
+    }
+
+    /* =====================================================================
+       5. SPEECH SYNTHESIS & RECOGNITION
+    ===================================================================== */
+    function populateVoices() {
+      const select = $('voice-select');
+      if (!('speechSynthesis' in window)) {
+        select.innerHTML = '<option>Unavailable</option>';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      const targetCode = getLangMeta($('target-lang').value).code.split('-')[0];
+      select.innerHTML = '';
+
+      if (!voices.length) {
+        select.innerHTML = '<option value="">Default System Voice</option>';
+        return;
+      }
+
+      const sorted = [...voices].sort((a, b) => {
+        const aMatch = a.lang.toLowerCase().startsWith(targetCode) ? -1 : 1;
+        const bMatch = b.lang.toLowerCase().startsWith(targetCode) ? -1 : 1;
+        return aMatch - bMatch || a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function speakText(text, langCode, useSelectedVoice = false) {
+      if (!text || !text.trim()) {
+        showToast('Nothing to speak yet.');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = getLangMeta(langCode).speech;
+        utterance.rate = parseFloat($('speed-range').value) || 1;
+        if (useSelectedVoice) {
+          const chosenName = $('voice-select').value;
+          const match = window.speechSynthesis.getVoices().find((v) => v.name === chosenName);
+          if (match) utterance.voice = match;
+        }
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        showToast('Unable to play audio.');
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Voice input is not supported in this browser.');
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition = new SpeechRecognition();
+        recognition.lang = getLangMeta($('source-lang').value).speech;
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        recognition.onstart = () => {
+          isListening = true;
+          $('mic-btn').classList.add('recording');
+          $('mic-label').textContent = 'Listening...';
+        };
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          $('source-text').value = transcript;
+          updateCharCount();
+        };
+        recognition.onerror = () => {
+          showToast('Could not hear clearly. Try again.');
+        };
+        recognition.onend = () => {
+          isListening = false;
+          $('mic-btn').classList.remove('recording');
+          $('mic-label').textContent = 'Mic';
+          if ($('source-text').value.trim()) translateText();
+        };
+        recognition.start();
+      } catch (err) {
+        showToast('Microphone access failed.');
+      }
+    }
+
+    /* =====================================================================
+       6. TRANSLATOR ENGINE
+    ===================================================================== */
+    function updateCharCount() {
+      $('char-count').textContent = `${$('source-text').value.length} / 1000`;
+    }
+
+    async function translateText() {
+      const raw = $('source-text').value.trim();
+      const from = $('source-lang').value;
+      const to = $('target-lang').value;
+      const status = $('translation-status');
+      const output = $('output-text');
+
+      if (!raw) {
+        currentTranslation = '';
+        output.innerHTML = '<span class="output-placeholder">Your translation will appear here...</span>';
+        status.textContent = 'Ready';
+        return;
+      }
+
+      if (from === to) {
+        currentTranslation = raw;
+        output.textContent = raw;
+        status.textContent = 'Same language';
+        return;
+      }
+
+      status.textContent = 'Translating...';
+      output.innerHTML = '<span class="output-placeholder">Translating...</span>';
+
+      const normalized = raw.toLowerCase().trim();
+      const offlineHit = OFFLINE_TRANSLATIONS[normalized]?.[to];
+
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=${encodeURIComponent(from)}|${encodeURIComponent(to)}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText;
+
+        if (translated && !translated.toUpperCase().includes('INVALID')) {
+          currentTranslation = translated;
+          output.textContent = translated;
+          status.textContent = 'Live';
+          return;
+        }
+        throw new Error('Empty translation');
+      } catch (err) {
+        if (offlineHit) {
+          currentTranslation = offlineHit;
+          output.textContent = offlineHit;
+          status.textContent = 'Offline Dictionary';
+        } else {
+          currentTranslation = raw;
+          output.innerHTML = `${escapeHtml(raw)}<div class="def-example" style="font-style:normal; margin-top:8px;">Offline mode: Try one of the quick phrases below or check your connection.</div>`;
+          status.textContent = 'Offline';
+        }
+      }
+    }
+
+    /* =====================================================================
+       7. DICTIONARY ENGINE
+    ===================================================================== */
+    async function lookupWord(word) {
+      const clean = word.trim().toLowerCase();
+      const container = $('dict-result');
+      if (!clean) return;
+
+      $('dict-input').value = clean;
+      container.innerHTML = `<div class="empty-box">Searching for "<strong>${escapeHtml(clean)}</strong>"...</div>`;
+
+      let entry = null;
+      let sourceLabel = 'Live Dictionary';
+
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+        if (!res.ok) throw new Error('Not found');
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) entry = data[0];
+      } catch (err) {
+        if (OFFLINE_DICTIONARY[clean]) {
+          entry = OFFLINE_DICTIONARY[clean];
+          sourceLabel = 'Built-in Dictionary';
+        }
+      }
+
+      if (!entry) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <p style="font-weight:700; color:var(--text);">No exact match for "${escapeHtml(clean)}"</p>
+            <p style="margin-top:4px;">Check the spelling or try one of the popular words above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const phonetic = entry.phonetic || entry.phonetics?.find((p) => p.text)?.text || '';
+      const audioUrl = entry.phonetics?.find((p) => p.audio)?.audio || '';
+
+      const meaningsHtml = (entry.meanings || []).map((m) => {
+        const defsHtml = (m.definitions || []).slice(0, 3).map((d, i) => `
+          <li class="def-item">
+            <span class="def-num">${i + 1}</span>
+            <div>
+              <p style="font-weight:500;">${escapeHtml(d.definition)}</p>
+              ${d.example ? `<p class="def-example">“${escapeHtml(d.example)}”</p>` : ''}
+            </div>
+          </li>
+        `).join('');
+
+        const syns = (m.synonyms || []).slice(0, 6);
+        const synsHtml = syns.length ? `
+          <div class="chips-row" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <span class="field-label" style="margin:0 4px 0 0;">Synonyms:</span>
+            ${syns.map((s) => `<button type="button" data-syn="${escapeHtml(s)}" class="chip syn-chip">${escapeHtml(s)}</button>`).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="meaning-card">
+            <span class="pos-badge">${escapeHtml(m.partOfSpeech)}</span>
+            <ul class="def-list">${defsHtml}</ul>
+            ${synsHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="dict-card">
+          <div class="dict-top">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h3 class="dict-word">${escapeHtml(entry.word)}</h3>
+                <span class="status-chip">${sourceLabel}</span>
+              </div>
+              ${phonetic ? `<p style="color:var(--muted); font-weight:600; margin-top:4px;">${escapeHtml(phonetic)}</p>` : ''}
+            </div>
+            <button type="button" id="dict-speak-btn" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Pronounce</span>
+            </button>
+          </div>
+          ${meaningsHtml}
+        </div>
+      `;
+
+      $('dict-speak-btn').addEventListener('click', () => {
+        if (audioUrl) {
+          new Audio(audioUrl).play().catch(() => speakText(entry.word, 'en'));
+        } else {
+          speakText(entry.word, 'en');
+        }
+      });
+
+      container.querySelectorAll('.syn-chip').forEach((chip) => {
+        chip.addEventListener('click', () => lookupWord(chip.dataset.syn));
+      });
+    }
+
+    /* =====================================================================
+       8. FAVORITES & CATEGORIZED PHRASEBOOK
+    ===================================================================== */
+    function loadFavorites() {
+      try {
+        favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(favorites)) favorites = [];
+      } catch (e) {
+        favorites = [];
+      }
+      renderFavorites();
+    }
+
+    function saveFavoritesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      renderFavorites();
+    }
+
+    function addFavorite() {
+      const source = $('source-text').value.trim();
+      if (!source || !currentTranslation) {
+        showToast('Translate a phrase first before saving.');
+        return;
+      }
+      const from = $('source-lang').value;
+      const to = $('target-lang').value;
+      if (favorites.some((f) => f.source === source && f.target === currentTranslation && f.to === to)) {
+        showToast('Already saved in your Phrasebook.');
+        return;
+      }
+      favorites.unshift({ id: Date.now(), source, target: currentTranslation, from, to });
+      saveFavoritesToStorage();
+      showToast('Saved to Favorites.');
+    }
+
+    function renderFavorites() {
+      const grid = $('favorites-grid');
+      const badge = $('fav-badge');
+      const clearBtn = $('clear-favs-btn');
+
+      if (favorites.length > 0) {
+        badge.textContent = favorites.length;
+        badge.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        grid.innerHTML = `
+          <div class="empty-box" style="grid-column:1 / -1;">
+            <p style="font-weight:700; color:var(--text);">No saved translations yet.</p>
+            <p style="margin-top:4px;">Click <strong>Save</strong> in the Translator to keep your favorites here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = favorites.map((fav) => {
+        const fromMeta = getLangMeta(fav.from);
+        const toMeta = getLangMeta(fav.to);
+        return `
+          <div class="fav-card">
+            <div>
+              <div class="panel-head">
+                <span class="status-chip">${fromMeta.flag} ${fromMeta.name} → ${toMeta.flag} ${toMeta.name}</span>
+                <button type="button" data-remove-id="${fav.id}" class="btn btn-pill remove-fav-btn" title="Delete favorite">Remove</button>
+              </div>
+              <p style="font-size:13px; color:var(--muted); margin-top:8px;">${escapeHtml(fav.source)}</p>
+              <p style="font-size:16px; font-weight:700; margin-top:4px;">${escapeHtml(fav.target)}</p>
+            </div>
+            <div class="action-group" style="padding-top:10px; border-top:1px solid var(--border);">
+              <button type="button" data-speak-text="${escapeHtml(fav.target)}" data-speak-lang="${fav.to}" class="btn btn-pill fav-speak-btn">Listen</button>
+              <button type="button" data-copy-text="${escapeHtml(fav.target)}" class="btn btn-pill fav-copy-btn">Copy</button>
+              <button type="button" data-load-id="${fav.id}" class="btn btn-pill btn-primary fav-load-btn">Send to Translator</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.remove-fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          favorites = favorites.filter((f) => f.id !== Number(btn.dataset.removeId));
+          saveFavoritesToStorage();
+          showToast('Removed from Favorites.');
+        });
+      });
+
+      grid.querySelectorAll('.fav-speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => speakText(btn.dataset.speakText, btn.dataset.speakLang));
+      });
+
+      grid.querySelectorAll('.fav-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyTextToClipboard(btn.dataset.copyText, 'Favorite copied.'));
+      });
+
+      grid.querySelectorAll('.fav-load-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fav = favorites.find((f) => f.id === Number(btn.dataset.loadId));
+          if (!fav) return;
+          $('source-lang').value = fav.from;
+          $('target-lang').value = fav.to;
+          $('source-text').value = fav.source;
+          currentTranslation = fav.target;
+          $('output-text').textContent = fav.target;
+          $('translation-status').textContent = 'Saved';
+          updateCharCount();
+          populateVoices();
+          switchTab('translator');
+        });
+      });
+    }
+
+    function renderPhrasebook() {
+      const container = $('phrasebook-container');
+      container.innerHTML = PHRASEBOOK_CATEGORIES.map((cat) => `
+        <div>
+          <span class="pos-badge">${escapeHtml(cat.name)}</span>
+          <div class="pb-grid">
+            ${cat.phrases.map((p) => `
+              <div class="pb-card">
+                <div>
+                  <p style="font-size:16px; font-weight:700;">${escapeHtml(p.text)}</p>
+                  <p style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml(p.note)}</p>
+                </div>
+                <div class="action-group">
+                  <button type="button" data-pb-speak="${escapeHtml(p.text)}" class="btn btn-pill pb-speak-btn" style="flex:1;">Listen</button>
+                  <button type="button" data-pb-send="${escapeHtml(p.text)}" class="btn btn-pill btn-primary pb-send-btn" style="flex:1;">Translate →</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.pb-speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => speakText(btn.dataset.pbSpeak, 'en'));
+      });
+
+      container.querySelectorAll('.pb-send-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('source-lang').value = 'en';
+          $('source-text').value = btn.dataset.pbSend;
+          updateCharCount();
+          switchTab('translator');
+          translateText();
+        });
+      });
+    }
+
+    /* =====================================================================
+       9. INITIALIZATION
+    ===================================================================== */
+    function init() {
+      initTheme();
+
+      const srcSel = $('source-lang');
+      const tgtSel = $('target-lang');
+      LANGUAGES.forEach((l) => {
+        srcSel.add(new Option(`${l.flag}  ${l.name}`, l.code));
+        tgtSel.add(new Option(`${l.flag}  ${l.name}`, l.code));
+      });
+      srcSel.value = 'en';
+      tgtSel.value = 'si';
+
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      $('source-text').addEventListener('input', updateCharCount);
+      $('target-lang').addEventListener('change', () => {
+        populateVoices();
+        if ($('source-text').value.trim()) translateText();
+      });
+      $('source-lang').addEventListener('change', () => {
+        if ($('source-text').value.trim()) translateText();
+      });
+      $('swap-btn').addEventListener('click', () => {
+        swapAngle = !swapAngle;
+        $('swap-icon').classList.toggle('swap-rotated', swapAngle);
+        const tmp = srcSel.value;
+        srcSel.value = tgtSel.value;
+        tgtSel.value = tmp;
+        if (currentTranslation) {
+          $('source-text').value = currentTranslation;
+          updateCharCount();
+          translateText();
+        }
+        populateVoices();
+      });
+      $('mic-btn').addEventListener('click', toggleSpeechRecognition);
+      $('speak-source-btn').addEventListener('click', () => speakText($('source-text').value, srcSel.value));
+      $('clear-btn').addEventListener('click', () => {
+        $('source-text').value = '';
+        currentTranslation = '';
+        $('output-text').innerHTML = '<span class="output-placeholder">Your translation will appear here...</span>';
+        $('translation-status').textContent = 'Ready';
+        updateCharCount();
+      });
+      $('translate-btn').addEventListener('click', translateText);
+      $('listen-btn').addEventListener('click', () => speakText(currentTranslation, tgtSel.value, true));
+      $('copy-btn').addEventListener('click', () => copyTextToClipboard(currentTranslation, 'Translation copied.'));
+      $('save-fav-btn').addEventListener('click', addFavorite);
+      $('speed-range').addEventListener('input', (e) => {
+        $('speed-val').textContent = `${parseFloat(e.target.value).toFixed(1)}x`;
+      });
+
+      document.querySelectorAll('.quick-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          $('source-lang').value = 'en';
+          $('source-text').value = chip.dataset.quick;
+          updateCharCount();
+          translateText();
+        });
+      });
+
+      $('dict-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        lookupWord($('dict-input').value);
+      });
+      document.querySelectorAll('.chip[data-word]').forEach((chip) => {
+        chip.addEventListener('click', () => lookupWord(chip.dataset.word));
+      });
+
+      $('clear-favs-btn').addEventListener('click', () => {
+        favorites = [];
+        saveFavoritesToStorage();
+        showToast('All favorites cleared.');
+      });
+
+      loadFavorites();
+      renderPhrasebook();
+      lookupWord('monochrome');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
